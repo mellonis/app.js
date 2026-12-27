@@ -80,7 +80,7 @@ The examples form a ladder — each one introduces the next handful of ideas:
    (The smoke test drives the page shape; the policy itself is enforced when
    you open it in a real browser.)
 
-The registration example is the capstone: a heavier form that puts every recent feature to work at once — checkbox and radio bindings, a checkbox-revealed section, a repeatable list of contacts as per-item single-file components trading props and events with their parent, a submit button gated by `data-disabled-if`, and validation errors painted from a plain array via a method called from an expression. Its schema is validated with [Zod](https://zod.dev) — the framework composes with real libraries; Zod arrives as a plain ES module (`serve.mjs` aliases `/zod.js` to the installed package's own bundle), no bundler involved, and the framework itself stays dependency-free.
+The registration example is the capstone: a heavier form that puts every recent feature to work at once — checkbox and radio bindings, a checkbox-revealed section, a repeatable list of contacts as per-item single-file components trading props and events with their parent, a submit button gated by `data-disabled-if`, and validation errors painted from a plain array via a method called from an expression. It validates the form with [Zod](https://zod.dev). When the registration server starts, it uses Rolldown to bundle just the installed Zod package into one ES module at `/zod.js`. The bundle stays in memory. The browser runs the code in `index.html` exactly as written, and the framework itself stays dependency-free.
 
 Read the framework the same way: `docs/internals.md` is the map, and the git
 history is the long course — the engine grew one reviewed feature at a time,

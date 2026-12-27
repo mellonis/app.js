@@ -13,7 +13,7 @@
 
     const schema = z.object({
         name: z.string().min(2, 'At least 2 characters'),
-        email: z.string().email('Not an email'),
+        email: z.email('Not an email'),
         subscribe: z.boolean(),
         channel: z.enum(['email', 'phone', 'telegram']),
         contacts: z.array(z.object({
@@ -28,7 +28,7 @@
 
         if (needsContact && !form.contacts.some(contact => contact.kind === form.channel)) {
             context.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: 'custom',
                 path: ['channel'],
                 message: `Add a ${form.channel} contact to receive updates there`,
             });

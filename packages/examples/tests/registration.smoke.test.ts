@@ -16,6 +16,20 @@ afterAll(async () => {
     stopExample(example);
 });
 
+it('serves Zod as a self-contained browser module (#32)', async () => {
+    const response = await fetch(`${example.baseUrl}/zod.js`);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toContain('text/javascript');
+
+    // A data URL has no base for relative imports, so an entry point that
+    // still needs files from node_modules cannot pass as a standalone module.
+    const source = Buffer.from(await response.text()).toString('base64');
+    const { z } = await import(`data:text/javascript;base64,${source}`);
+
+    expect(z.email().safeParse('ada@example.com').success).toBe(true);
+});
+
 it('drives the full registration flow: submit-first validation, live fixes, reveal, contacts, the gate, and the summary', async () => {
     const page = browser.newPage();
 
